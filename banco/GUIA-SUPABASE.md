@@ -6,7 +6,7 @@
 2. Em **SQL Editor**, abra uma nova consulta, cole o conteúdo completo de `clube-das-flores.sql` e execute. Essa operação cria nove tabelas no banco do projeto, cinco funções públicas e as permissões de acesso.
 3. Em outra consulta, execute `select public.clube_catalogo();`. Confira os planos Lírio, Tulipa e Orquídea, com 1, 2 e 4 arranjos mensais, além do difusor, do spray e da vela.
 4. Mantenha a Data API habilitada com o esquema `public`. Deixe `clube_interno` fora dos esquemas expostos. Em **Authentication**, habilite o cadastro por e-mail e senha. Configure a URL do site para a confirmação de e-mail.
-5. No arquivo `config.js` da versão portátil, preencha `supabaseUrl` com a URL do projeto e `supabasePublishableKey` com a chave pública do mesmo projeto. Nunca coloque a senha do banco, uma chave secreta ou `service_role` no navegador.
+5. Em `public/config.js` (código-fonte) ou `dist/config.js` (versão já compilada), preencha `supabaseUrl` com a URL do projeto e `supabasePublishableKey` com a chave pública do mesmo projeto. Nunca coloque a senha do banco, uma chave secreta ou `service_role` no navegador.
 6. Abra o site servido por HTTP local ou HTTPS. Crie uma conta de teste, confirme o e-mail se solicitado, entre e envie uma solicitação. Confira o histórico e cadastre uma data no Concierge. Entre com outra conta e confirme que os registros ficam separados.
 
 ## Operar o clube

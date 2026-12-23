@@ -1,0 +1,1786 @@
+@font-face {
+  font-family: Lora;
+  src: url("/assets/fontes/Lora_400Regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url("/assets/fontes/Lora_400Regular_Italic.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Lora;
+  src: url("/assets/fontes/Lora_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url("/assets/fontes/DMSans_400Regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: DM;
+  src: url("/assets/fontes/DMSans_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --papel: #fcf5ec;
+  --verde: #0a4334;
+  --musgo: #0b513f;
+  --tinta: #25221c;
+  --ouro: #91681b;
+  --filete: #d5bc91;
+  --claro: #f7ecdd;
+  --serif: Lora, Georgia, serif;
+  --sans: DM, Arial, sans-serif;
+  color: var(--tinta);
+  font-family: var(--sans);
+  background: var(--papel);
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+strong {
+  color: var(--verde);
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.09;
+}
+button,
+a,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+button,
+a {
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+a {
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button,
+a {
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+:focus-visible {
+  outline: 3px solid #b68428;
+  outline-offset: 4px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+.lucide {
+  stroke-width: 1.55;
+}
+.foto {
+  display: block;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+.flor {
+  width: 1em;
+  height: 1em;
+}
+.botao {
+  font: 700 clamp(0.875rem, 1.12vw, 1.26rem)/1.1 var(--sans);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(43px, 3.5vw, 64px);
+  padding: 0.8em 2.4em;
+  border-radius: 99px;
+  background: var(--musgo);
+  color: #fffdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.077em;
+  border: 1.4px solid var(--musgo);
+}
+.botao.linha {
+  border-color: var(--ouro);
+  color: #142d24;
+  background: transparent;
+}
+.botao:not(:disabled):hover {
+  background: #073d30;
+  border-color: #073d30;
+  color: white;
+  box-shadow: 0 4px 15px #0b45332c;
+}
+.icone {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  height: 42px;
+  border-radius: 4px;
+}
+.icone:hover,
+.cabecalho nav button:hover,
+.cabecalho nav a:hover,
+.menu-celular button:not(.botao):hover,
+.menu-celular a:hover {
+  color: var(--ouro);
+}
+.topo {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 3.8%;
+  background: #154b3e;
+  color: #fffdf7;
+  height: clamp(34px, 2.9vw, 52px);
+  align-items: center;
+  font-size: clamp(0.875rem, 1.12vw, 1.15rem);
+}
+.topo em {
+  font-family: var(--serif);
+  font-size: 1.04em;
+  letter-spacing: -0.018em;
+}
+.topo > div,
+.topo button {
+  display: flex;
+  align-items: center;
+  gap: 0.38em;
+}
+.topo button {
+  min-height: 34px;
+}
+.topo button:hover,
+footer a:hover,
+footer button:hover {
+  color: #f6db9c;
+}
+.topo button + button:before {
+  content: "";
+  height: 1em;
+  border-left: 1px solid #fff9edaa;
+  margin: 0 0.64em 0 0.48em;
+}
+.topo svg {
+  width: 1.26em;
+  height: 1.26em;
+}
+.cabecalho {
+  position: relative;
+  z-index: 2;
+  background: #fdf6ed;
+  color: #141f18;
+  box-shadow: 0 1px 0 #6d522c18;
+  --h: clamp(85px, 7.6vw, 143px);
+  --n: clamp(47px, 3.95vw, 76px);
+}
+.brasao {
+  position: absolute;
+  left: 5.2%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 89%;
+  aspect-ratio: 992/1006;
+}
+.brasao img {
+  height: 100%;
+  width: auto;
+}
+.nome {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--h);
+  margin: auto;
+  width: max-content;
+  padding-top: 0.38vw;
+}
+.marca {
+  font: 400 clamp(2.48rem, 4vw, 5.15rem)/1.06 var(--serif);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  letter-spacing: -0.065em;
+  color: var(--verde);
+  white-space: nowrap;
+  -webkit-text-stroke: 0.012em;
+}
+.marca small {
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 0.29em;
+  line-height: 1.18;
+  margin-top: 0.33em;
+  color: var(--ouro);
+  -webkit-text-stroke: 0.023em;
+}
+.marca small .flor {
+  font-size: 1.12em;
+}
+.acoes {
+  position: absolute;
+  right: 3.5%;
+  top: calc(var(--h) / 2);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.45vw;
+}
+.acoes .icone svg {
+  width: clamp(23px, 1.9vw, 34px);
+  height: auto;
+}
+.acoes .botao {
+  margin-left: 1.45vw;
+  min-height: clamp(35px, 2.95vw, 54px);
+  font-size: clamp(0.83rem, 1.03vw, 1.18rem);
+  letter-spacing: 0.06em;
+  padding: 0.7em 1.95em;
+  color: #61430e;
+}
+.bag {
+  position: relative;
+}
+.bag small {
+  position: absolute;
+  background: #a37a24;
+  color: white;
+  top: 0;
+  right: -0.43em;
+  min-width: 1.55em;
+  line-height: 1.55em;
+  padding: 0 0.25em;
+  font-size: 0.75rem;
+  border-radius: 100px;
+  font-weight: 700;
+}
+.abrir-menu {
+  display: none;
+}
+.cabecalho nav {
+  font: 400 clamp(0.92rem, 1.36vw, 1.48rem) var(--serif);
+  height: var(--n);
+  border-top: 1px solid #ddc9ad;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin: 0 5.1% 0 20%;
+  white-space: nowrap;
+}
+.cabecalho nav button,
+.cabecalho nav a {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: -0.028em;
+}
+.menu-planos {
+  position: relative;
+  height: 100%;
+}
+.menu-planos [aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+#opcoes-planos {
+  position: absolute;
+  top: 100%;
+  left: -22px;
+  width: max-content;
+  background: var(--papel);
+  padding: 0.45em 1.15em 0.6em;
+  box-shadow: 0 14px 32px #341e1226;
+  border-radius: 0 0 15px 15px;
+}
+#opcoes-planos button {
+  gap: 0.8em;
+  width: 100%;
+  padding: 0.5em 0;
+}
+#opcoes-planos button:last-child {
+  border-top: 1px solid var(--filete);
+  margin-top: 0.4em;
+  color: var(--musgo);
+}
+#opcoes-planos .foto {
+  width: 2.55em;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 35.7vw;
+  background: #f9e8d3;
+  overflow: hidden;
+}
+.hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-position: 53% 52%;
+}
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #fff4e4e0 0%, #fff2e0be 20%, #ffedd700 36%);
+}
+.chamada {
+  margin-left: 6.32%;
+  width: 28.6%;
+  padding: 2.5vw 0 3vw;
+}
+.ornamento {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+.ornamento:after,
+.ornamento:before {
+  content: "";
+  height: 1px;
+  width: 13vw;
+  background: linear-gradient(90deg, #b58c3877, #986c17);
+}
+.ornamento:after {
+  transform: rotate(180deg);
+}
+.chamada .ornamento {
+  width: 21.7vw;
+  font-size: 2vw;
+  color: var(--ouro);
+  margin: 0 0 1.32vw 0.28vw;
+}
+.chamada .ornamento:before,
+.chamada .ornamento:after {
+  width: auto;
+  flex: 1;
+  background: #a07a2e;
+}
+h1 {
+  font-size: 3.95vw;
+  line-height: 1.04;
+  font-style: italic;
+  letter-spacing: -0.048em;
+  -webkit-text-stroke: 0.014em;
+}
+.chamada p {
+  font: italic 1.58vw/1.32 var(--serif);
+  margin: 1.1vw 0 1.76vw 0.2vw;
+  color: #241d14;
+  letter-spacing: -0.018em;
+}
+.chamada .botao {
+  margin-left: 0.24vw;
+  min-width: 20.1vw;
+}
+.beneficios {
+  display: flex;
+  padding: 1.98vw 3.9vw 1.9vw;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.9vw;
+  background: #fbf3e8;
+  border-top: 1px solid #fff;
+  border-bottom: 1px solid #f2e1cc;
+}
+.beneficios h2 {
+  font-size: 2.49vw;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.014em;
+  margin-right: 0.35vw;
+}
+.beneficios > div {
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+  flex: 1 0 auto;
+  min-height: 4.4vw;
+}
+.beneficios > div + div {
+  border-left: 1px solid #b49864;
+  padding-left: 2vw;
+}
+.beneficios svg {
+  width: 4.05vw;
+  stroke: var(--ouro);
+  stroke-width: 1.95;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.beneficios p {
+  font: 400 clamp(0.84rem, 1.04vw, 1.35rem)/1.29 var(--sans);
+  letter-spacing: -0.014em;
+}
+.beneficios b {
+  display: block;
+  margin-bottom: 0.24em;
+  font-size: 1.1em;
+}
+.loja {
+  display: grid;
+  grid-template-columns: 49.55% 1fr;
+  align-items: stretch;
+  background: #f9efe2;
+}
+.loja > img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  min-height: 22.55vw;
+}
+.loja > div {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  padding: 2vw 0 2vw 5.36vw;
+}
+.loja small {
+  font: 400 clamp(0.88rem, 1.24vw, 1.6rem) var(--serif);
+  letter-spacing: 0.17em;
+  color: #876019;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.015em;
+}
+.loja h2 {
+  font-size: 2.83vw;
+  line-height: 1.1;
+  margin: 0.5vw 0 0.82vw;
+}
+.loja p,
+.convite-clube p,
+.diario p {
+  font: italic clamp(1rem, 1.31vw, 1.65rem)/1.32 var(--serif);
+}
+.loja p {
+  margin: 0 0 1.4vw;
+  max-width: 33vw;
+}
+.loja .botao {
+  min-width: 17.6vw;
+}
+.galho,
+.ramo,
+.arabesco {
+  position: absolute;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.galho {
+  width: 10.7vw;
+  right: 2.1vw;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.planos,
+.diario {
+  text-align: center;
+  position: relative;
+}
+.planos {
+  padding: 2.08vw 0 1.7vw;
+}
+.planos h2 {
+  font-size: 3.15vw;
+}
+.escolhas {
+  display: flex;
+  gap: 4vw;
+  justify-content: center;
+  margin: 1.85vw auto 1.65vw;
+}
+.escolhas button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42vw;
+  width: 20vw;
+}
+.escolhas .foto {
+  width: 13.5vw;
+  margin-bottom: 0.34vw;
+  transition: transform 0.22s;
+  mix-blend-mode: multiply;
+}
+.escolhas button:hover .foto,
+.miniatura:hover .foto {
+  transform: translateY(-4px);
+}
+.escolhas strong {
+  font-size: 2.22vw;
+}
+.escolhas em {
+  font: italic clamp(1rem, 1.55vw, 2rem) var(--serif);
+}
+.arabesco {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10.3%;
+}
+.arabesco + .arabesco {
+  left: auto;
+  right: 0;
+  transform: translateY(-50%) scaleX(-1);
+}
+.convite-clube {
+  display: flex;
+  align-items: center;
+  border-radius: 2.1vw;
+  margin: 0 2.6vw;
+  background: #f6e9d9;
+  padding: 1.15vw 3.15vw;
+  position: relative;
+  gap: 3vw;
+}
+.convite {
+  width: 21.75vw;
+  border-radius: 0.75vw;
+}
+.convite-clube > div {
+  padding-left: 3vw;
+  border-left: 1px solid #ab8b4a;
+}
+.convite-clube h2 {
+  font-size: 2.6vw;
+}
+.convite-clube em {
+  display: block;
+  font: italic 1.94vw var(--serif);
+  margin: 0.3vw 0 0.65vw;
+}
+.convite-clube p {
+  max-width: 25vw;
+}
+.convite-clube .botao {
+  position: relative;
+  margin: 3vw 2.1vw 0 auto;
+  font-size: clamp(0.875rem, 1.06vw, 1.3rem);
+  z-index: 1;
+}
+.ramo {
+  right: 1.72vw;
+  top: 0.35vw;
+  width: 11.5vw;
+}
+.diario {
+  padding: 1.55vw 4.4vw 2vw;
+}
+.diario h2 {
+  font-size: 2.6vw;
+  gap: 0.53em;
+}
+.diario h2 svg {
+  color: var(--ouro);
+  font-size: 0.5em;
+}
+.diario h2:before,
+.diario h2:after {
+  width: 9vw;
+}
+.diario p {
+  margin: 0.28em 0 0.85em;
+}
+.diario > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8vw;
+}
+.diario button {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #e8d9c5;
+  background: #fbefe0;
+  border-radius: 0.8vw;
+  overflow: hidden;
+  text-align: left;
+}
+.diario button:hover {
+  border-color: #b58438;
+}
+.diario .foto {
+  width: 50%;
+  align-self: center;
+}
+.diario button span + span {
+  font: 400 1.45vw/1.14 var(--serif);
+  letter-spacing: -0.029em;
+  padding: 1.1vw 1.3vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.diario button b {
+  display: block;
+  font: 700 clamp(0.85rem, 1.1vw, 1.45rem) var(--sans);
+  color: #735111;
+  margin-top: 0.6em;
+}
+footer {
+  background: #094738;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.4vw 3.5vw;
+  font: 400 clamp(0.875rem, 1.06vw, 1.4rem) var(--sans);
+}
+footer .marca {
+  font-size: 2.05vw;
+  color: white;
+}
+footer .marca small {
+  color: white;
+  font-size: 0.34em;
+}
+footer nav {
+  display: flex;
+  align-items: center;
+}
+footer nav > * {
+  padding: 0 1.34vw;
+}
+footer nav > * + * {
+  border-left: 1px solid #becebf99;
+}
+footer div {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+}
+footer img {
+  width: 4vw;
+  border-radius: 50%;
+}
+dialog {
+  position: fixed;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  width: min(550px, 94vw);
+  background: #fffaf3;
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 95px #062e203b;
+  color: var(--tinta);
+}
+dialog::backdrop {
+  background: #092a21a1;
+  backdrop-filter: blur(4px);
+}
+dialog.ampla {
+  width: min(970px, 94vw);
+}
+dialog[open] {
+  animation: abrir 0.19s ease-out;
+}
+@keyframes abrir {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+}
+.cab-modal {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #fffaf3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 18px 17px 28px;
+  border-bottom: 1px solid #e4d6c6;
+}
+.cab-modal h2 {
+  font-size: clamp(1.55rem, 2.4vw, 2.2rem);
+}
+.cab-modal .icone {
+  background: #f5eadd;
+  border-radius: 50%;
+  color: var(--verde);
+}
+.conteudo {
+  padding: 22px 28px 28px;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.conteudo p {
+  margin-bottom: 0.95rem;
+}
+.conteudo p:last-child {
+  margin-bottom: 0;
+}
+.conteudo h3 {
+  font-size: 1.47rem;
+  margin: 1.25rem 0 0.6rem;
+}
+.conteudo .botao {
+  min-height: 45px;
+  padding: 0.85em 1.6em;
+  font-size: 0.875rem;
+  letter-spacing: 0.046em;
+}
+.conteudo .cheio {
+  width: 100%;
+}
+.menu-celular,
+.resultados {
+  display: grid;
+}
+.menu-celular > * {
+  padding: 0.8em 0;
+  font: 1.1rem var(--serif);
+  text-align: left;
+}
+.menu-celular .botao {
+  margin-top: 1em;
+}
+.apresentacao {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: right;
+  border-radius: 12px;
+}
+.link {
+  color: var(--musgo);
+  font-size: 0.94rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 0.4em 0;
+}
+.link:hover {
+  color: var(--ouro);
+}
+.vazio,
+.detalhe {
+  text-align: center;
+}
+.vazio {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 16px 0;
+  gap: 10px;
+}
+.vazio > svg {
+  width: 48px;
+  height: 48px;
+  color: var(--ouro);
+  stroke-width: 1.3;
+}
+.vazio h3 {
+  margin: 0.45em 0;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(254px, 100%), 1fr));
+  gap: 15px;
+}
+.card {
+  border: 1px solid #e6d6c1;
+  background: #fcf4e9;
+  padding: 16px 17px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+  border-radius: 15px;
+}
+.coracao {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 1;
+  color: var(--musgo);
+  border-radius: 100%;
+  background: #fffaf3;
+}
+.coracao[aria-pressed="true"] {
+  color: #ad4457;
+}
+.miniatura {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 0.4em;
+}
+.quadro {
+  display: grid;
+  place-items: center;
+  height: 140px;
+}
+.quadro .foto {
+  height: 126px;
+  border-radius: 9px;
+  mix-blend-mode: multiply;
+  transition: transform 0.25s;
+}
+.quadro .foto:is(.vela, .spray, .difusor) {
+  mix-blend-mode: normal;
+}
+.miniatura strong,
+.itens strong {
+  font-size: 1.46rem;
+}
+.card b {
+  font: italic 1.05rem var(--serif);
+  margin: 0.12rem 0 0.55em;
+}
+.card p {
+  color: #514836;
+  font-size: 0.97rem;
+  max-width: 29ch;
+}
+.preco {
+  margin: auto auto 0.7em;
+  font-weight: 700;
+  color: var(--musgo);
+}
+.card .botao {
+  padding: 0.85em 1.2em;
+  width: 100%;
+}
+.detalhe .card {
+  margin: 0 auto 1em;
+}
+.detalhe .card p {
+  max-width: 39ch;
+}
+.editorial > .foto {
+  float: right;
+  width: 40%;
+  border-radius: 10px;
+  margin: 0 0 15px 15px;
+}
+.editorial > div:first-of-type h3 {
+  margin-top: 0;
+}
+.resultados button,
+.itens > div,
+.lembrete {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e4d6c6;
+  padding: 14px 0;
+}
+.resultados button {
+  font: 1.12rem var(--serif);
+  letter-spacing: -0.025em;
+  color: var(--verde);
+}
+.resultados button:hover {
+  color: var(--ouro);
+}
+.resultados button:last-child {
+  border: 0;
+}
+.resultados .foto,
+.itens .foto {
+  width: 64px;
+  max-height: 68px;
+  background-color: #f6eadb;
+  border-radius: 6px;
+}
+.resultados .foto:is(.vela, .spray, .difusor),
+.itens .foto:is(.vela, .spray, .difusor) {
+  width: auto;
+  height: 68px;
+  margin: 0 10px;
+}
+.resultados svg {
+  width: 64px;
+}
+.itens > div > div,
+.lembrete > div:first-child {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.lembrete > div + div {
+  display: grid;
+}
+.qtd,
+.botoes {
+  display: flex;
+  align-items: center;
+}
+.qtd {
+  border: 1px solid #d5bc91;
+  border-radius: 22px;
+  gap: 6px;
+  margin-top: 8px;
+}
+.qtd button {
+  height: 32px;
+  width: 35px;
+  display: grid;
+  place-items: center;
+}
+.qtd svg {
+  width: 16px;
+}
+.botoes {
+  gap: 20px;
+  margin: 12px 0;
+}
+.aviso,
+.erro,
+.resumo {
+  padding: 13px 15px;
+  background: #f5ecde;
+  font-size: 0.96rem;
+  border-radius: 9px;
+  color: var(--verde);
+  margin-bottom: 1em;
+}
+.resumo p {
+  margin: 3px 0;
+}
+.erro {
+  background: #f9e7dd;
+  color: #942e24;
+}
+.conteudo form {
+  display: grid;
+  gap: 14px;
+}
+.conteudo form h3 {
+  margin: 0.3em 0 0;
+}
+.conteudo form p {
+  margin: 0;
+}
+.conteudo form .link {
+  justify-self: center;
+}
+.dupla {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.conteudo label {
+  display: grid;
+  gap: 6px;
+  font: 700 0.9rem var(--sans);
+  color: var(--verde);
+  min-width: 0;
+}
+.conteudo input,
+.conteudo textarea {
+  appearance: none;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #ccbea8;
+  color: #25221c;
+  padding: 11px 12px;
+  border-radius: 9px;
+  background: white;
+  font: 400 1rem var(--sans);
+}
+.conteudo textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+.conteudo .check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+.conteudo .check input {
+  appearance: auto;
+  padding: 0;
+  accent-color: var(--musgo);
+  width: 19px;
+  height: 19px;
+}
+.nota {
+  font-size: 0.9rem;
+  color: #574d40;
+}
+.conteudo .campo-busca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.desc-concierge {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.desc-concierge .foto {
+  width: 32%;
+  border-radius: 8px;
+}
+.minha > .link {
+  display: flex;
+  width: max-content;
+  margin: 12px auto 0;
+}
+@media (max-width: 1120px) {
+  .beneficios {
+    padding-inline: 3%;
+    gap: 1.4vw;
+  }
+  .beneficios > div {
+    gap: 1vw;
+  }
+  .beneficios > div + div {
+    padding-left: 1.6vw;
+  }
+  .beneficios h2 {
+    font-size: 2.34vw;
+  }
+  .loja p {
+    font-size: 1.42vw;
+  }
+  .diario button span + span {
+    font-size: 1rem;
+  }
+  footer nav > * {
+    padding-inline: 0.9vw;
+  }
+  .acoes {
+    right: 3%;
+  }
+  .acoes .botao {
+    padding-inline: 1.6em;
+  }
+}
+@media (max-width: 980px) {
+  .cabecalho {
+    --h: 78px;
+    --n: 46px;
+  }
+  .marca {
+    font-size: 3.85vw;
+  }
+  .cabecalho nav {
+    margin: 0 2% 0 16%;
+    font-size: 1.53vw;
+  }
+  .brasao {
+    left: 2.7%;
+    height: 80%;
+  }
+  .acoes {
+    gap: 0;
+  }
+  .acoes .botao {
+    font-size: 0.79rem;
+    padding: 0.65em 1em;
+  }
+  .hero {
+    min-height: 39vw;
+  }
+  .hero > img {
+    object-position: 36% 50%;
+  }
+  .chamada p {
+    font-size: 1.72vw;
+  }
+  .chamada .botao {
+    font-size: 0.8rem;
+    min-height: 39px;
+    padding: 0.82em 2em;
+  }
+  .beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 20px 5vw 24px;
+    gap: 16px 2vw;
+  }
+  .beneficios h2 {
+    grid-column: 1/-1;
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  .beneficios > div {
+    justify-content: center;
+    gap: 10px;
+    height: 100%;
+  }
+  .beneficios svg {
+    width: 42px;
+  }
+  .beneficios p {
+    font-size: 0.9rem;
+  }
+  .beneficios br {
+    display: none;
+  }
+  .loja {
+    grid-template-columns: 47% 53%;
+  }
+  .loja > div {
+    padding: 22px 3.7vw;
+  }
+  .loja h2 {
+    font-size: 3vw;
+  }
+  .loja p {
+    font-size: 1rem;
+    max-width: 35vw;
+    margin-bottom: 15px;
+  }
+  .loja br.desktop {
+    display: none;
+  }
+  .loja .botao,
+  .convite-clube .botao {
+    min-height: 38px;
+    font-size: 0.8rem;
+    padding: 0.7em 1.65em;
+  }
+  .planos {
+    padding: 27px 0;
+  }
+  .escolhas button {
+    width: 22vw;
+  }
+  .escolhas strong {
+    font-size: 2.46vw;
+  }
+  .escolhas .foto {
+    width: 15.8vw;
+  }
+  .escolhas {
+    margin: 22px 0;
+  }
+  .convite-clube {
+    padding-block: 20px;
+  }
+  .convite-clube p {
+    max-width: 30vw;
+    font-size: 0.94rem;
+  }
+  .convite-clube .botao {
+    margin-right: 0;
+  }
+  .diario {
+    padding: 23px 3vw 28px;
+  }
+  .diario .foto {
+    align-self: stretch;
+    width: 42%;
+  }
+  footer {
+    padding: 2.4vw;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  footer nav {
+    order: 3;
+    justify-content: center;
+    width: 100%;
+  }
+  footer nav > * {
+    padding: 0 1.7vw;
+  }
+  footer .marca {
+    font-size: 1.65rem;
+  }
+  footer img {
+    width: 48px;
+  }
+}
+@media (max-width: 760px) {
+  .topo {
+    height: 33px;
+    font-size: 0.82rem;
+    padding: 0 4vw;
+  }
+  .topo button {
+    min-height: 33px;
+    min-width: 32px;
+    justify-content: center;
+  }
+  .topo button span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .topo button + button:before {
+    display: none;
+  }
+  .topo em {
+    font-size: 0.86rem;
+  }
+  .cabecalho {
+    display: flex;
+    align-items: center;
+    padding: 9px 3.3vw 9px 2.2vw;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .cabecalho nav,
+  .acoes .botao,
+  .desktop {
+    display: none;
+  }
+  .abrir-menu {
+    display: inline-grid;
+  }
+  .cabecalho .icone {
+    min-width: 35px;
+  }
+  .acoes,
+  .brasao {
+    position: static;
+    transform: none;
+  }
+  .acoes {
+    gap: 2px;
+  }
+  .acoes .icone svg,
+  .abrir-menu svg {
+    width: 22px;
+    height: 22px;
+  }
+  .bag small {
+    font-size: 0.75rem;
+    right: -3px;
+    top: 0;
+    min-width: 17px;
+    line-height: 17px;
+  }
+  .brasao {
+    height: auto;
+    width: clamp(45px, 11vw, 68px);
+  }
+  .brasao img {
+    width: 100%;
+    height: auto;
+  }
+  .nome {
+    padding: 0;
+    height: auto;
+    flex: 1;
+  }
+  .marca {
+    font-size: clamp(1.17rem, 5.35vw, 2.3rem);
+    letter-spacing: -0.064em;
+  }
+  .marca small {
+    font-size: clamp(0.57rem, 2.15vw, 0.79rem);
+    letter-spacing: 0.23em;
+    margin-top: 0.5em;
+    gap: 0.5em;
+  }
+  .hero {
+    flex-direction: column-reverse;
+    background: #faebda;
+    overflow: hidden;
+  }
+  .hero:after {
+    display: none;
+  }
+  .hero > img {
+    position: static;
+    width: 145%;
+    max-width: none;
+    align-self: flex-end;
+    height: auto;
+    aspect-ratio: 2098/749;
+    object-fit: contain;
+  }
+  .chamada {
+    margin: 0;
+    text-align: center;
+    width: 100%;
+    padding: 24px 16px 22px;
+    position: relative;
+    background: linear-gradient(135deg, #fff4e8, #faebda);
+  }
+  .chamada .ornamento {
+    margin: 0 auto 12px;
+    font-size: 20px;
+    width: 180px;
+  }
+  h1 {
+    font-size: clamp(1.93rem, 7.93vw, 3.1rem);
+    line-height: 1.07;
+    letter-spacing: -0.052em;
+  }
+  .chamada p {
+    max-width: 365px;
+    margin: 12px auto 16px;
+    font-size: 1.04rem;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+  .chamada .botao {
+    min-width: 195px;
+    font-size: 0.865rem;
+    min-height: 43px;
+  }
+  .beneficios {
+    padding: 24px 4vw;
+    gap: 19px 0;
+  }
+  .beneficios h2 {
+    font-size: clamp(1.5rem, 5.9vw, 1.95rem);
+    white-space: normal;
+    line-height: 1.14;
+  }
+  .beneficios > div {
+    flex-direction: column;
+    text-align: center;
+    justify-content: flex-start;
+    gap: 7px;
+    padding: 0 2.1vw;
+  }
+  .beneficios > div + div {
+    padding-left: 2.1vw;
+  }
+  .beneficios svg {
+    width: 38px;
+  }
+  .beneficios p {
+    font-size: 0.84rem;
+    line-height: 1.31;
+    text-wrap: balance;
+  }
+  .beneficios b {
+    font-size: 0.91rem;
+    line-height: 1.17;
+    margin-bottom: 0.43em;
+  }
+  .loja {
+    display: flex;
+    flex-direction: column;
+  }
+  .loja > img {
+    aspect-ratio: 1859/846;
+    height: auto;
+  }
+  .loja > div {
+    padding: 25px 6.5vw 29px;
+  }
+  .loja h2 {
+    font-size: clamp(1.56rem, 6.4vw, 2rem);
+    margin: 7px 0 10px;
+  }
+  .loja p {
+    max-width: 76vw;
+  }
+  .galho {
+    width: 15vw;
+    right: 2vw;
+    top: 58%;
+  }
+  .loja .botao,
+  .convite-clube .botao {
+    min-height: 42px;
+    font-size: 0.86rem;
+    padding: 0.8em 1.95em;
+  }
+  .planos {
+    padding: 30px 3%;
+  }
+  .planos h2,
+  .diario h2,
+  .convite-clube h2 {
+    font-size: clamp(1.51rem, 5.68vw, 1.95rem);
+    text-align: center;
+  }
+  .planos .ornamento:before,
+  .planos .ornamento:after,
+  .diario .ornamento:before,
+  .diario .ornamento:after {
+    width: 5vw;
+  }
+  .arabesco {
+    display: none;
+  }
+  .escolhas {
+    gap: 0;
+    justify-content: space-around;
+  }
+  .escolhas button {
+    width: 31%;
+    gap: 5px;
+  }
+  .escolhas .foto {
+    width: min(25.5vw, 138px);
+    margin-bottom: 5px;
+  }
+  .escolhas strong {
+    font-size: clamp(1rem, 3.45vw, 1.48rem);
+  }
+  .escolhas em {
+    font-size: clamp(0.9rem, 3.24vw, 1rem);
+    text-wrap: balance;
+  }
+  .convite-clube {
+    flex-direction: column;
+    margin: 0 4%;
+    border-radius: 18px;
+    padding: 20px;
+    gap: 16px;
+    text-align: center;
+  }
+  .convite {
+    width: min(50vw, 230px);
+    border-radius: 10px;
+  }
+  .convite-clube > div {
+    border: 0;
+    padding: 0;
+  }
+  .convite-clube em {
+    font-size: 1.22rem;
+    margin: 6px 0;
+  }
+  .convite-clube p {
+    max-width: 32ch;
+    font-size: 1rem;
+    text-wrap: balance;
+  }
+  .convite-clube .botao {
+    margin: 0;
+  }
+  .ramo {
+    width: 19%;
+    top: 15px;
+    right: 7px;
+  }
+  .diario {
+    padding: 30px 5%;
+  }
+  .diario p {
+    margin: 8px 0 18px;
+    text-wrap: balance;
+  }
+  .diario > div {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    max-width: 450px;
+    margin: auto;
+  }
+  .diario button {
+    border-radius: 10px;
+  }
+  .diario .foto {
+    width: 41%;
+  }
+  .diario button span + span {
+    font-size: clamp(1.03rem, 4.4vw, 1.25rem);
+    padding: 13px 16px;
+  }
+  .diario button b {
+    font-size: 0.89rem;
+  }
+  footer {
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 24px 15px;
+  }
+  footer nav {
+    order: 0;
+    flex-wrap: wrap;
+    gap: 12px 0;
+  }
+  footer nav > * {
+    padding-inline: 2.4vw;
+  }
+  footer div {
+    gap: 11px;
+  }
+  dialog {
+    max-height: 92dvh;
+    border-radius: 17px;
+  }
+  .cab-modal {
+    padding: 12px 14px 12px 18px;
+  }
+  .conteudo {
+    padding: 18px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    padding-block: 15px;
+  }
+  .quadro {
+    height: 104px;
+  }
+  .quadro .foto {
+    height: 98px;
+  }
+  .dupla {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 470px) {
+  .brasao {
+    width: 12.1vw;
+  }
+  .cabecalho {
+    gap: 3px;
+    padding: 10px 2.6vw 10px 1.1vw;
+  }
+  .cabecalho .icone {
+    min-width: 8.75vw;
+  }
+  .acoes {
+    gap: 0;
+  }
+  .marca {
+    font-size: 5.24vw;
+  }
+  .marca small {
+    letter-spacing: 0.19em;
+  }
+  .escolhas {
+    display: grid;
+    gap: 15px;
+    margin: 21px auto;
+    max-width: 335px;
+  }
+  .escolhas button {
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto 1fr;
+    column-gap: 19px;
+    text-align: left;
+  }
+  .escolhas .foto {
+    grid-row: 1/3;
+    width: 95px;
+    margin: 0;
+  }
+  .escolhas strong {
+    font-size: 1.35rem;
+    align-self: end;
+  }
+  .escolhas em {
+    font-size: 1rem;
+    align-self: start;
+  }
+  .escolhas button span:last-child {
+    grid-column: 2;
+  }
+  footer .marca {
+    font-size: 1.6rem;
+  }
+  .chamada p {
+    font-size: 1rem;
+  }
+  .chamada {
+    padding-inline: 10px;
+  }
+  .beneficios p {
+    font-size: 0.81rem;
+  }
+  .beneficios b {
+    font-size: 0.86rem;
+  }
+  .planos h2:before,
+  .planos h2:after {
+    display: none;
+  }
+  .itens > div {
+    gap: 8px;
+  }
+  .itens strong {
+    font-size: 1.18rem;
+  }
+  .itens .foto {
+    width: 58px;
+  }
+  .desc-concierge {
+    display: block;
+  }
+  .desc-concierge .foto {
+    display: none;
+  }
+  .qtd button {
+    height: 37px;
+  }
+}
+@media (max-width: 360px) {
+  .topo em {
+    font-size: 0.75rem;
+  }
+  .acoes .icone:first-child {
+    display: none;
+  }
+  .marca {
+    font-size: 5.75vw;
+  }
+  .loja .galho {
+    display: none;
+  }
+  .chamada p {
+    font-size: 0.98rem;
+  }
+  .beneficios {
+    padding-inline: 1vw;
+  }
+  .beneficios > div {
+    padding: 0 0.8vw;
+  }
+  .beneficios h2 {
+    font-size: 1.37rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.galho,
+.ramo,
+.arabesco {
+  filter: contrast(1.44) saturate(0.83);
+}
+.ramo {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 91% 100%, 56% 77%, 0 65%);
+  width: 10.7vw;
+}
+.diario button .foto {
+  align-self: stretch;
+}
+@media (min-width: 981px) {
+  .marca {
+    letter-spacing: -0.052em;
+  }
+  .chamada h1 {
+    letter-spacing: -0.04em;
+  }
+  .beneficios h2 {
+    font-size: 2.52vw;
+    letter-spacing: -0.045em;
+  }
+  .escolhas strong {
+    letter-spacing: -0.037em;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .cabecalho nav {
+    font-size: clamp(0.835rem, 1.55vw, 1.05rem);
+  }
+  .loja > div {
+    padding: 14px 2vw 14px 3.2vw;
+  }
+  .loja p {
+    font-size: 0.93rem;
+    max-width: 36.3vw;
+  }
+  .loja h2 {
+    font-size: 2.98vw;
+  }
+  .loja > img {
+    object-position: 68% 50%;
+  }
+}
+@media (max-width: 760px) {
+  .ramo {
+    width: 17%;
+  }
+  .beneficios b {
+    min-height: 2.34em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .beneficios > div {
+    padding: 0 1.5vw;
+  }
+  .beneficios > div + div {
+    padding-left: 1.5vw;
+  }
+  .diario button .foto {
+    align-self: stretch;
+  }
+}
+
+main .botao::after,
+.diario button b::after {
+  display: inline-block;
+  content: "";
+  width: 0.44em;
+  height: 0.44em;
+  flex-shrink: 0;
+  border-top: 0.13em solid;
+  border-right: 0.13em solid;
+  margin-left: 0.9em;
+  transform: rotate(45deg);
+}
+.diario button b::after {
+  margin-left: 0.65em;
+  vertical-align: 0.1em;
+}
